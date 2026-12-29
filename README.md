@@ -5,9 +5,9 @@ App Android em Kotlin para prestador de serviço que trabalha com horário marca
 Responde de forma simples: **quem está marcado, para quando, para qual serviço
 e qual é o status desse horário?**
 
-> Em desenvolvimento — projeto base criado (Etapa 1 de 7). As telas e regras de
-> negócio ainda estão sendo construídas, então o app no momento abre a tela de
-> exemplo do template do Android Studio.
+> Em desenvolvimento — Etapa 1 de 7 concluída: navegação inferior com quatro
+> áreas ainda vazias (Hoje, Agenda, Clientes e Retornos). As próximas etapas
+> trazem o banco de dados local (Room), os modelos e as telas de verdade.
 
 ## Stack
 
@@ -39,7 +39,7 @@ gradlew.bat testDebugUnitTest  # roda os testes unitários
 
 ## O que vem na primeira versão
 
-- [ ] Navegação inferior: Hoje, Agenda, Clientes e Retornos
+- [x] Navegação inferior: Hoje, Agenda, Clientes e Retornos
 - [ ] Cadastro, edição, busca e arquivamento de clientes
 - [ ] Serviços com duração, preço e prazo de retorno
 - [ ] Agendamentos com data, hora, status e detecção de conflito
