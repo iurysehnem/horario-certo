@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">Horário Certo</string>
+    <string name="nav_today">Hoje</string>
+    <string name="nav_schedule">Agenda</string>
+    <string name="nav_clients">Clientes</string>
+    <string name="nav_returns">Retornos</string>
 </resources>
