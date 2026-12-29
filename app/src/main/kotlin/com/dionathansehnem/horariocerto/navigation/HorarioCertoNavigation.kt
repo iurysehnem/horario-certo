@@ -14,6 +14,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -24,13 +27,14 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.dionathansehnem.horariocerto.R
 import com.dionathansehnem.horariocerto.feature.clients.ClientsScreen
+import com.dionathansehnem.horariocerto.feature.login.LoginScreen
 import com.dionathansehnem.horariocerto.feature.returns.ReturnsScreen
 import com.dionathansehnem.horariocerto.feature.schedule.ScheduleScreen
 import com.dionathansehnem.horariocerto.feature.today.TodayScreen
 
 private enum class TopLevelDestination(
     val route: String,
-    @StringRes val labelRes: Int,
+    @param:StringRes val labelRes: Int,
     val icon: ImageVector,
 ) {
     TODAY("hoje", R.string.nav_today, Icons.Filled.Home),
@@ -41,6 +45,20 @@ private enum class TopLevelDestination(
 
 @Composable
 fun HorarioCertoApp() {
+    // Sessão fictícia: por enquanto vive só na memória (e sobrevive à rotação).
+    // No futuro este estado vem de uma preferência salva (DataStore) e o login
+    // só aparece quando o usuário ainda não estiver logado.
+    var isLoggedIn by rememberSaveable { mutableStateOf(false) }
+
+    if (isLoggedIn) {
+        MainScaffold()
+    } else {
+        LoginScreen(onLoginClick = { isLoggedIn = true })
+    }
+}
+
+@Composable
+private fun MainScaffold() {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route

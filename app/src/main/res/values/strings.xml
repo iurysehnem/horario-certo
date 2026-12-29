@@ -4,4 +4,8 @@
     <string name="nav_schedule">Agenda</string>
     <string name="nav_clients">Clientes</string>
     <string name="nav_returns">Retornos</string>
+    <string name="login_tagline">Sua agenda sem complicação</string>
+    <string name="login_google">Entrar com Google</string>
+    <string name="login_skip">Continuar sem conta</string>
+    <string name="login_notice">Login apenas simulado. Nada é enviado para a internet.</string>
 </resources>
